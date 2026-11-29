@@ -282,6 +282,9 @@ async function markSlotConsumed(env, cfg) {
 }
 
 async function handleUpdate(env, cfg, tg, update) {
+  // 2026-11-29 🌱 나_외국어(-1003951814957)에서 온 글엔 아무 답도 안 한다(그 방 글 정리 때 전달본에 반응해 mp3·등록 완료를 쏟아냄).
+  const _c = update.channel_post || update.edited_channel_post || update.message || update.my_chat_member;
+  if (String(_c?.chat?.id) === "-1003951814957") return;
   // 봇이 채널·그룹에 추가되거나 제거될 때 구독을 자동으로 맞춘다.
   // 채널에서는 /start 를 입력할 수 없으므로 이 경로가 유일한 자동 등록 수단이다.
   if (update.my_chat_member) {
