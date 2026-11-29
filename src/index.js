@@ -151,7 +151,10 @@ function isDeadChat(message = "") {
 }
 
 async function broadcast(env, cfg, tg) {
-  const chatIds = await listSubscribers(env.DB);
+  // 2026-11-29 파라님 「기존 음성 파일 그런 거는 다 삭제 · 새 방식으로 학습함」 — 🌱 나_외국어(-1003951814957)는
+  // paracano 외국어하루(드라마 장면 학습판)로 바뀌어 이 봇은 그 방에 안 보낸다. 다른 구독처는 그대로.
+  const SKIP = new Set(["-1003951814957"]);
+  const chatIds = (await listSubscribers(env.DB)).filter((id) => !SKIP.has(String(id)));
   if (chatIds.length === 0) {
     console.log("등록된 채팅이 없어 발송을 건너뜁니다.");
     return { sent: 0, failed: 0 };
